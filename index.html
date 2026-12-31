@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>ENTRENAMIENTO 2027</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#141f32;--muted:#9aa9bd;--line:#29384e;--accent:#66d9c2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f6fb;font:16px system-ui,sans-serif}header{padding:24px 18px;background:linear-gradient(135deg,#14243a,#101827);border-bottom:1px solid var(--line)}h1{margin:0;font-size:1.5rem;letter-spacing:.06em}header p{color:var(--muted);margin:6px 0 0}.wrap{max-width:850px;margin:auto;padding:16px}.panel,.day,.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted,small{color:var(--muted)}button,select{border:0;border-radius:10px;padding:12px 14px;font:inherit}button{background:var(--accent);color:#07151a;font-weight:700;cursor:pointer}button.secondary{background:#29384e;color:white}button:disabled{opacity:.45}input{accent-color:var(--accent)}.pill{display:inline-block;background:#20364a;color:#b7f4e8;padding:4px 9px;border-radius:30px;font-size:.8rem}.exercise{display:grid;grid-template-columns:112px 1fr;gap:14px}.art{background:#0d1727;border-radius:12px;display:grid;place-items:center;min-height:110px}.art svg{width:100px;height:100px}.exercise h3{margin:0 0 5px}.exercise p{margin:5px 0;color:#c3cede}.timer{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums}.progress{height:8px;background:#29384e;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}.tabs{display:flex;gap:8px;overflow:auto}.tabs button{white-space:nowrap}.done{color:var(--accent)}label{display:block;margin:8px 0}a{color:var(--accent)}@media(max-width:520px){.exercise{grid-template-columns:88px 1fr}.art{min-height:90px}.art svg{width:80px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>ENTRENAMIENTO 2027</h1><p>Planificador personal · fuerza, resistencia y técnica</p></div></header>
+<main class="wrap">
+<section class="panel">
+<div class="row"><div><span class="pill">HORARIO DIARIO</span><h2 style="margin:8px 0">17:00 · 5:00 p. m.</h2><p class="muted">Aviso diario configurado. Para recibirlo, permite notificaciones y deja la aplicación abierta.</p></div><button id="notify">Activar avisos</button></div>
+<p id="noticeStatus" class="muted">Notificaciones: sin activar.</p>
+</section>
+<section class="panel">
+<h2>Progresión 2027</h2>
+<p class="muted">Avanza por etapas sin entrenar al fallo. Aumenta solo una variable cuando la técnica sea estable y te recuperes bien.</p>
+<div class="row">
+<div><span class="pill">ETAPA 1 · SEMANAS 1–4</span><p>Aprender técnica y crear hábito. Usa el mínimo de repeticiones indicado y 2 series si lo necesitas.</p></div>
+<div><span class="pill">ETAPA 2 · SEMANAS 5–8</span><p>Consolida el movimiento. Pasa gradualmente al número completo de series indicado.</p></div>
+<div><span class="pill">ETAPA 3 · SEMANAS 9–16</span><p>Progresa poco a poco: añade 1–2 repeticiones cuando puedas mantener buena técnica.</p></div>
+<div><span class="pill">ETAPA 4 · RESTO DEL AÑO</span><p>Mantén la constancia, alterna variantes fáciles y moderadas, y reduce la carga en semanas de fatiga.</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>Tu semana</h2><div class="tabs" id="tabs"></div><div id="dayContent"></div>
+</section>
+<section class="panel">
+<h2>Temporizador de descanso</h2><p class="muted">Descansa entre 60 y 90 segundos según el ejercicio y tu recuperación.</p>
+<div class="timer" id="clock">01:00</div><div class="progress"><span id="bar"></span></div>
+<div class="row" style="margin-top:12px"><button id="start">Iniciar</button><button class="secondary" id="pause">Pausar</button><button class="secondary" id="reset">Reiniciar</button></div>
+<div class="row"><button class="secondary" data-sec="60">60 s</button><button class="secondary" data-sec="75">75 s</button><button class="secondary" data-sec="90">90 s</button></div>
+<p id="timerMsg" class="muted">Elige el descanso y pulsa Iniciar.</p>
+</section>
+<section class="panel"><h2>Progreso</h2><p id="progressText" class="muted">Sesiones completadas: 0</p><button class="secondary" id="mark">Marcar sesión de hoy como completada</button></section>
+<section class="panel"><h2>Seguridad y recuperación</h2><p class="muted">Empieza con 5–8 minutos de calentamiento. Mantén una técnica controlada, respira con normalidad y detente si aparece dolor. No entrenes fuerte todos los días: miércoles y domingo son recuperación/descanso.</p></section>
+</main>
+<script>
+const plan=[
+{day:"Lunes",title:"Tren superior",items:[
+["Flexiones inclinadas o normales","3 series de 5–8 repeticiones","Manos algo más abiertas que los hombros; cuerpo alineado; baja con control y empuja sin bloquear bruscamente los codos.","60–90 s","push"],
+["Flexiones escapulares","2 × 8–10","En posición de plancha, mantén los codos rectos y acerca/separa suavemente los omóplatos.","60 s","scap"],
+["Plancha frontal","3 × 15–25 s","Antebrazos al suelo, abdomen activo y espalda neutra; no dejes caer la cadera.","60 s","plank"],
+["Superman alternado","2 × 8 por lado","Boca abajo, eleva brazo y pierna contrarios ligeramente; evita arquear demasiado la espalda.","45–60 s","super"]]},
+{day:"Martes",title:"Piernas y abdomen",items:[
+["Sentadilla a silla","3 × 10","Lleva la cadera atrás hasta tocar suavemente una silla estable; rodillas en dirección de los pies.","60–90 s","squat"],
+["Puente de glúteos","3 × 12","Boca arriba, pies apoyados; eleva la pelvis apretando glúteos sin hiperextender la espalda.","60 s","bridge"],
+["Elevación de talones","2 × 12","De pie y con apoyo cercano, sube los talones y baja lentamente.","45 s","calf"],
+["Bird-dog","2 × 8 por lado","En cuatro apoyos, extiende brazo y pierna contrarios sin girar la cadera.","45–60 s","bird"]]},
+{day:"Miércoles",title:"Recuperación",items:[
+["Movilidad suave","8–12 min","Haz movimientos cómodos de hombros, cadera y tobillos; sin rebotes ni dolor.","A ritmo cómodo","mobility"],
+["Caminata tranquila","10–20 min","Camina a un ritmo que te permita hablar con facilidad.","Sin series","walk"]]},
+{day:"Jueves",title:"Cuerpo completo",items:[
+["Sentadilla","3 × 10","Pies firmes; cadera atrás y abajo; mantén el pecho cómodo y las rodillas alineadas.","60–90 s","squat"],
+["Flexiones inclinadas","3 × 5–8","Apoya las manos en una superficie firme y estable; cuerpo recto durante todo el movimiento.","60–90 s","push"],
+["Puente de glúteos","2 × 12","Eleva la pelvis sin impulso y baja de forma controlada.","60 s","bridge"],
+["Plancha lateral con rodillas","2 × 15 s por lado","Apoya antebrazo y rodillas; eleva la cadera manteniendo el tronco alineado.","60 s","side"]]},
+{day:"Viernes",title:"Descanso",items:[["Recuperación libre","—","Prioriza sueño, hidratación y actividades cotidianas cómodas.","—","rest"]]},
+{day:"Sábado",title:"Resistencia y coordinación",items:[
+["Marcha rápida en sitio","3 × 40 s","Eleva los pies de forma alternada a ritmo moderado, sin saltar si no te resulta cómodo.","60 s","march"],
+["Paso lateral","3 × 30 s","Da pasos laterales controlados y mantén las rodillas ligeramente flexionadas.","60 s","side"],
+["Dead bug","2 × 8 por lado","Boca arriba, abdomen firme; baja brazo y pierna contrarios sin despegar la zona lumbar.","45–60 s","dead"],
+["Equilibrio a una pierna","2 × 20 s por lado","Mantente cerca de una pared o silla estable; cambia de lado.","45 s","balance"]]},
+{day:"Domingo",title:"Descanso",items:[["Descanso completo","—","No necesitas recuperar sesiones perdidas acumulando entrenamientos.","—","rest"]]}
+];
+const art=(kind)=>{let shapes={push:'<path d="M18 63 L78 63 M28 60 L40 43 L65 43 L78 60 M40 43 L35 29 M65 43 L72 28"/>',squat:'<path d="M48 18 L48 39 L30 54 L20 80 M48 39 L66 54 L76 80 M48 39 L28 48 L20 48"/>',bridge:'<path d="M18 72 L36 72 L49 48 L69 48 L82 72 M36 72 L29 82 M69 48 L76 82"/>',plank:'<path d="M15 62 L78 62 M26 62 L36 45 L66 45 L78 62"/>',scap:'<path d="M18 62 L78 62 M30 60 L42 44 L64 44 L76 60"/>',super:'<path d="M18 58 Q48 25 80 58 M27 56 L18 40 M70 55 L82 37"/>',calf:'<path d="M40 20 L40 63 L28 82 M40 63 L57 82 M40 20 L57 20"/>',bird:'<path d="M18 62 L70 62 M30 60 L40 43 L60 43 L70 60 M40 43 L18 30 M60 43 L82 28"/>',mobility:'<circle cx="50" cy="25" r="9"/><path d="M50 34 L50 62 M50 43 L24 32 M50 43 L76 32 M50 62 L30 82 M50 62 L70 82"/>',walk:'<circle cx="55" cy="18" r="8"/><path d="M53 28 L42 50 L62 59 L75 78 M42 50 L25 70 M42 50 L64 37"/>',side:'<circle cx="50" cy="18" r="8"/><path d="M50 28 L50 57 L30 78 M50 57 L70 78 M50 38 L25 48 M50 38 L75 48"/>',march:'<circle cx="50" cy="18" r="8"/><path d="M50 28 L50 55 L28 76 M50 55 L70 76 M50 38 L27 27 M50 38 L72 27"/>',dead:'<circle cx="50" cy="45" r="7"/><path d="M18 52 L82 52 M50 52 L32 75 M50 52 L68 75"/>',balance:'<circle cx="50" cy="18" r="8"/><path d="M50 28 L50 55 L50 82 M50 40 L25 52 M50 40 L75 52"/>',rest:'<path d="M25 55 Q50 20 75 55 M25 55 L75 55"/>',};
+return `<svg viewBox="0 0 100 100" fill="none" stroke="#66d9c2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[kind]||shapes.rest}</svg>`};
+let selected=0,remaining=60,total=60,interval=null,done=Number(localStorage.doneSessions||0);
+const $=id=>document.getElementById(id);
+function render(){ $('tabs').innerHTML=plan.map((d,i)=>`<button class="${i===selected?'':'secondary'}" data-day="${i}">${d.day}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.day;render()});
+let d=plan[selected];$('dayContent').innerHTML=`<h3>${d.title}</h3><p class="muted">${d.items.length} actividades · horario sugerido: 17:00</p>`+d.items.map((e,i)=>`<article class="exercise"><div class="art">${art(e[4])}</div><div><h3>${e[0]}</h3><span class="pill">${e[1]}</span><p>${e[2]}</p><small>Descanso: ${e[3]}</small></div></article>`).join('')}
+function showTimer(){ $('clock').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;$('bar').style.width=((total-remaining)/total*100)+'%'}
+function stop(){if(interval)clearInterval(interval);interval=null}
+$('start').onclick=()=>{if(interval)return;interval=setInterval(()=>{remaining--;showTimer();if(remaining<=0){stop();$('timerMsg').textContent='Descanso terminado. Puedes comenzar la siguiente serie.';if(Notification.permission==='granted')new Notification('ENTRENAMIENTO 2027',{body:'Terminó tu descanso. Comienza la siguiente serie si estás listo.'});}},1000)};
+$('pause').onclick=()=>{stop();$('timerMsg').textContent='Temporizador pausado.'};
+$('reset').onclick=()=>{stop();remaining=total;showTimer();$('timerMsg').textContent='Temporizador reiniciado.'};
+document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{stop();total=remaining=+b.dataset.sec;showTimer();$('timerMsg').textContent=`Descanso configurado: ${total} segundos.`});
+$('notify').onclick=async()=>{if(!('Notification'in window)){ $('noticeStatus').textContent='Este navegador no admite notificaciones.';return}let p=await Notification.requestPermission();$('noticeStatus').textContent=p==='granted'?'Avisos permitidos. Mantén la app abierta para el recordatorio diario de las 17:00.': 'Permiso no concedido. Actívalo en los ajustes del navegador.';};
+function checkAlarm(){let n=new Date(),key=n.toDateString();if(n.getHours()===17&&n.getMinutes()===0&&localStorage.lastAlarm!==key&&Notification.permission==='granted'){new Notification('Hora de entrenar',{body:'Tu sesión ENTRENAMIENTO 2027 comienza ahora.'});localStorage.lastAlarm=key}}
+setInterval(checkAlarm,15000);
+$('mark').onclick=()=>{done++;localStorage.doneSessions=done;$('progressText').textContent='Sesiones completadas: '+done};
+$('progressText').textContent='Sesiones completadas: '+done;
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();showTimer();
+</script></body></html>
